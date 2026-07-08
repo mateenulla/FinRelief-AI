@@ -224,9 +224,8 @@ Add screenshots here after uploading them.
 
 ## 👨‍💻 Author
 
-**Guna Shekar**
+**A Matheenulla**
 
-B.Tech – CSE (AI & ML)
 
 ---
 
