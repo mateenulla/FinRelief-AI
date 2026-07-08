@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { ShieldCheck, Mail, Lock } from "lucide-react";
+import { ShieldCheck, Mail, Lock, BarChart3, MessageCircle, TrendingUp, Eye } from "lucide-react";
 import { motion } from "framer-motion";
 import toast from "react-hot-toast";
 
+import "../styles/login.css";
 import { loginUser } from "../api/auth";
 
 export default function Login() {
@@ -86,6 +87,12 @@ export default function Login() {
 
             >
 
+                <div className="login-side-icon">
+
+                    <ShieldCheck size={28} />
+
+                </div>
+
                 <h1>
 
                     AI Powered
@@ -105,6 +112,34 @@ export default function Login() {
                     settlement prediction and negotiation strategies.
 
                 </p>
+
+                <ul className="login-features">
+
+                    <li>
+
+                        <BarChart3 size={18} />
+
+                        Smart Financial Analysis
+
+                    </li>
+
+                    <li>
+
+                        <TrendingUp size={18} />
+
+                        Settlement Prediction
+
+                    </li>
+
+                    <li>
+
+                        <MessageCircle size={18} />
+
+                        AI Negotiation Strategies
+
+                    </li>
+
+                </ul>
 
             </motion.div>
 
@@ -130,15 +165,25 @@ export default function Login() {
 
                 </h2>
 
+                <p className="login-subtitle">
+
+                    Sign in to continue to your account
+
+                </p>
+
+                <label className="field-label" htmlFor="email">Email</label>
+
                 <div className="input-group">
 
                     <Mail size={18} />
 
                     <input
 
+                        id="email"
+
                         type="email"
 
-                        placeholder="Email"
+                        placeholder="Enter your email"
 
                         value={email}
 
@@ -148,21 +193,49 @@ export default function Login() {
 
                 </div>
 
-                <div className="input-group">
+                <label className="field-label" htmlFor="password">Password</label>
+
+                <div className="input-group password-group">
 
                     <Lock size={18} />
 
                     <input
 
+                        id="password"
+
                         type="password"
 
-                        placeholder="Password"
+                        placeholder="Enter your password"
 
                         value={password}
 
                         onChange={(e)=>setPassword(e.target.value)}
 
                     />
+
+                    <Eye size={18} className="password-eye" />
+
+                </div>
+
+                <div className="login-meta">
+
+                    <label className="remember-group">
+
+                        <input
+
+                            type="checkbox"
+
+                        />
+
+                        Remember me
+
+                    </label>
+
+                    <a href="/forgot-password" className="forgot-link">
+
+                        Forgot password?
+
+                    </a>
 
                 </div>
 

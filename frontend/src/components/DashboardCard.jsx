@@ -1,38 +1,19 @@
 import { motion } from "framer-motion";
-import CountUp from "react-countup";
 import { ArrowUpRight } from "lucide-react";
 
 export default function DashboardCard({
-
     title,
-
     value,
-
     icon,
-
     color = "#3b82f6"
-
 }) {
-
-    const number = Number(
-        String(value).replace(/[₹,%]/g, "")
-    );
 
     return (
 
         <motion.div
-
             className="dashboard-card"
-
-            whileHover={{
-                y: -8,
-                scale: 1.03
-            }}
-
-            transition={{
-                duration: .25
-            }}
-
+            whileHover={{ y: -8, scale: 1.03 }}
+            transition={{ duration: 0.25 }}
         >
 
             <div className="card-top">
@@ -43,9 +24,7 @@ export default function DashboardCard({
                         background: `linear-gradient(135deg, ${color}, #8b5cf6)`
                     }}
                 >
-
                     {icon}
-
                 </div>
 
                 <ArrowUpRight
@@ -55,33 +34,11 @@ export default function DashboardCard({
 
             </div>
 
-            <h3>
+            <h3>{title}</h3>
 
-                {title}
+            <h2>₹{value}</h2>
 
-            </h3>
-
-            <h2>
-
-                ₹
-
-                <CountUp
-
-                    end={number}
-
-                    duration={2}
-
-                    separator=","
-
-                />
-
-            </h2>
-
-            <small>
-
-                Updated just now
-
-            </small>
+            <small>Updated just now</small>
 
         </motion.div>
 
