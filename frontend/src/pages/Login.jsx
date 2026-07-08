@@ -1,5 +1,9 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import { ShieldCheck, Mail, Lock } from "lucide-react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
 import { loginUser } from "../api/auth";
 
 export default function Login() {
@@ -7,51 +11,62 @@ export default function Login() {
     const navigate = useNavigate();
 
     const [email, setEmail] = useState("");
+
     const [password, setPassword] = useState("");
+
+    const [loading, setLoading] = useState(false);
 
     const login = async () => {
 
-        // Validation
-        if (!email.trim()) {
-            alert("Email is required.");
-            return;
-        }
+        if (!email || !password) {
 
-        if (!password.trim()) {
-            alert("Password is required.");
+            toast.error("Please fill all fields");
+
             return;
+
         }
 
         try {
 
+            setLoading(true);
+
             const response = await loginUser({
+
                 email,
+
                 password
+
             });
 
-            // Save JWT Token
             localStorage.setItem(
+
                 "token",
+
                 response.access_token
+
             );
 
-            alert("Login Successful");
+            toast.success("Welcome Back!");
 
             navigate("/dashboard");
 
-        } catch (error) {
+        }
 
-            console.log(error);
+        catch (error) {
 
-            if (error.response) {
+            toast.error(
 
-                alert(error.response.data.detail);
+                error.response?.data?.detail ||
 
-            } else {
+                "Login Failed"
 
-                alert("Cannot connect to backend.");
+            );
 
-            }
+        }
+
+        finally {
+
+            setLoading(false);
 
         }
 
@@ -59,50 +74,135 @@ export default function Login() {
 
     return (
 
-        <div className="login-container">
+        <div className="login-page">
 
-            <div className="login-left">
+            <motion.div
 
-                <h1>Take Control of Your Financial Future</h1>
+                className="login-left"
 
-                <p>AI Powered Debt Relief Platform</p>
+                initial={{ x: -60, opacity: 0 }}
 
-            </div>
+                animate={{ x: 0, opacity: 1 }}
 
-            <div className="login-right">
+            >
 
-                <div className="login-card">
+                <h1>
 
-                    <h2>Welcome Back</h2>
+                    AI Powered
 
-                    <input
-                        type="email"
-                        placeholder="Email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                    />
+                    <span>
 
-                    <input
-                        type="password"
-                        placeholder="Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                    />
+                        Financial Recovery
 
-                    <button onClick={login}>
-                        Login
-                    </button>
+                    </span>
 
-                    <p style={{ marginTop: "20px" }}>
-                        Don't have an account?{" "}
-                        <Link to="/register">
-                            Register
-                        </Link>
-                    </p>
+                </h1>
+
+                <p>
+
+                    Manage debt smarter using AI driven financial analysis,
+
+                    settlement prediction and negotiation strategies.
+
+                </p>
+
+            </motion.div>
+
+            <motion.div
+
+                className="login-card"
+
+                initial={{ x: 60, opacity: 0 }}
+
+                animate={{ x: 0, opacity: 1 }}
+
+            >
+
+                <div className="login-logo">
+
+                    <ShieldCheck size={45} />
 
                 </div>
 
-            </div>
+                <h2>
+
+                    Welcome Back
+
+                </h2>
+
+                <div className="input-group">
+
+                    <Mail size={18} />
+
+                    <input
+
+                        type="email"
+
+                        placeholder="Email"
+
+                        value={email}
+
+                        onChange={(e)=>setEmail(e.target.value)}
+
+                    />
+
+                </div>
+
+                <div className="input-group">
+
+                    <Lock size={18} />
+
+                    <input
+
+                        type="password"
+
+                        placeholder="Password"
+
+                        value={password}
+
+                        onChange={(e)=>setPassword(e.target.value)}
+
+                    />
+
+                </div>
+
+                <button
+
+                    className="primary-btn"
+
+                    onClick={login}
+
+                >
+
+                    {
+
+                        loading
+
+                        ?
+
+                        "Signing In..."
+
+                        :
+
+                        "Login"
+
+                    }
+
+                </button>
+
+                <p className="login-footer">
+
+                    Don't have an account?
+
+                    <Link to="/register">
+
+                        Register
+
+                    </Link>
+
+                </p>
+
+            </motion.div>
 
         </div>
 

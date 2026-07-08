@@ -1,5 +1,15 @@
 import { useState } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import {
+    User,
+    Mail,
+    Lock,
+    IndianRupee,
+    Wallet
+} from "lucide-react";
+import { motion } from "framer-motion";
+import toast from "react-hot-toast";
+
 import { registerUser } from "../api/auth";
 
 export default function Register() {
@@ -17,6 +27,8 @@ export default function Register() {
 
     });
 
+    const [loading, setLoading] = useState(false);
+
     const handleChange = (e) => {
 
         setForm({
@@ -31,49 +43,17 @@ export default function Register() {
 
     const register = async () => {
 
-        if (!form.name.trim()) {
+        if (
 
-            alert("Name is required");
+            !form.name ||
 
-            return;
+            !form.email ||
 
-        }
+            !form.password
 
-        if (!form.email.trim()) {
+        ) {
 
-            alert("Email is required");
-
-            return;
-
-        }
-
-        if (!form.password.trim()) {
-
-            alert("Password is required");
-
-            return;
-
-        }
-
-        if (Number(form.monthly_income) <= 0) {
-
-            alert("Enter a valid Monthly Income");
-
-            return;
-
-        }
-
-        if (Number(form.monthly_expenses) < 0) {
-
-            alert("Enter valid Monthly Expenses");
-
-            return;
-
-        }
-
-        if (Number(form.lump_sum_available) < 0) {
-
-            alert("Enter valid Lump Sum");
+            toast.error("Please fill all required fields");
 
             return;
 
@@ -81,9 +61,21 @@ export default function Register() {
 
         try {
 
-            await registerUser(form);
+            setLoading(true);
 
-            alert("Registration Successful");
+            await registerUser({
+
+                ...form,
+
+                monthly_income: Number(form.monthly_income),
+
+                monthly_expenses: Number(form.monthly_expenses),
+
+                lump_sum_available: Number(form.lump_sum_available)
+
+            });
+
+            toast.success("Registration Successful");
 
             navigate("/login");
 
@@ -91,19 +83,19 @@ export default function Register() {
 
         catch (error) {
 
-            console.log(error);
+            toast.error(
 
-            if (error.response) {
+                error.response?.data?.detail ||
 
-                alert(error.response.data.detail);
+                "Registration Failed"
 
-            }
+            );
 
-            else {
+        }
 
-                alert("Cannot connect to backend");
+        finally {
 
-            }
+            setLoading(false);
 
         }
 
@@ -111,90 +103,193 @@ export default function Register() {
 
     return (
 
-        <div className="login-container">
+        <div className="login-page">
 
-            <div className="login-left">
+            <motion.div
 
-                <h1>Create Your Account</h1>
+                className="login-left"
 
-                <p>Start managing your debts with AI.</p>
+                initial={{ opacity: 0, x: -50 }}
 
-            </div>
+                animate={{ opacity: 1, x: 0 }}
 
-            <div className="login-right">
+            >
 
-                <div className="login-card">
+                <h1>
 
-                    <h2>Register</h2>
+                    Join
+
+                    <span>
+
+                        FinRelief AI
+
+                    </span>
+
+                </h1>
+
+                <p>
+
+                    Build a smarter financial future with AI-powered debt recovery and settlement recommendations.
+
+                </p>
+
+            </motion.div>
+
+            <motion.div
+
+                className="login-card"
+
+                initial={{ opacity: 0, x: 50 }}
+
+                animate={{ opacity: 1, x: 0 }}
+
+            >
+
+                <h2>Create Account</h2>
+
+                <div className="input-group">
+
+                    <User size={18} />
 
                     <input
+
                         name="name"
+
                         placeholder="Full Name"
+
                         value={form.name}
+
                         onChange={handleChange}
+
                     />
-
-                    <input
-                        name="email"
-                        type="email"
-                        placeholder="Email"
-                        value={form.email}
-                        onChange={handleChange}
-                    />
-
-                    <input
-                        name="password"
-                        type="password"
-                        placeholder="Password"
-                        value={form.password}
-                        onChange={handleChange}
-                    />
-
-                    <input
-                        name="monthly_income"
-                        type="number"
-                        placeholder="Monthly Income"
-                        value={form.monthly_income}
-                        onChange={handleChange}
-                    />
-
-                    <input
-                        name="monthly_expenses"
-                        type="number"
-                        placeholder="Monthly Expenses"
-                        value={form.monthly_expenses}
-                        onChange={handleChange}
-                    />
-
-                    <input
-                        name="lump_sum_available"
-                        type="number"
-                        placeholder="Available Lump Sum"
-                        value={form.lump_sum_available}
-                        onChange={handleChange}
-                    />
-
-                    <button onClick={register}>
-
-                        Register
-
-                    </button>
-
-                    <p style={{ marginTop: "20px" }}>
-
-                        Already have an account?
-
-                        <Link to="/login">
-
-                            Login
-
-                        </Link>
-
-                    </p>
 
                 </div>
 
-            </div>
+                <div className="input-group">
+
+                    <Mail size={18} />
+
+                    <input
+
+                        name="email"
+
+                        placeholder="Email"
+
+                        value={form.email}
+
+                        onChange={handleChange}
+
+                    />
+
+                </div>
+
+                <div className="input-group">
+
+                    <Lock size={18} />
+
+                    <input
+
+                        type="password"
+
+                        name="password"
+
+                        placeholder="Password"
+
+                        value={form.password}
+
+                        onChange={handleChange}
+
+                    />
+
+                </div>
+
+                <div className="input-group">
+
+                    <IndianRupee size={18} />
+
+                    <input
+
+                        name="monthly_income"
+
+                        placeholder="Monthly Income"
+
+                        value={form.monthly_income}
+
+                        onChange={handleChange}
+
+                    />
+
+                </div>
+
+                <div className="input-group">
+
+                    <Wallet size={18} />
+
+                    <input
+
+                        name="monthly_expenses"
+
+                        placeholder="Monthly Expenses"
+
+                        value={form.monthly_expenses}
+
+                        onChange={handleChange}
+
+                    />
+
+                </div>
+
+                <div className="input-group">
+
+                    <IndianRupee size={18} />
+
+                    <input
+
+                        name="lump_sum_available"
+
+                        placeholder="Available Lump Sum"
+
+                        value={form.lump_sum_available}
+
+                        onChange={handleChange}
+
+                    />
+
+                </div>
+
+                <button
+
+                    className="primary-btn"
+
+                    onClick={register}
+
+                >
+
+                    {
+
+                        loading
+
+                            ? "Creating Account..."
+
+                            : "Register"
+
+                    }
+
+                </button>
+
+                <p className="login-footer">
+
+                    Already have an account?
+
+                    <Link to="/login">
+
+                        Login
+
+                    </Link>
+
+                </p>
+
+            </motion.div>
 
         </div>
 

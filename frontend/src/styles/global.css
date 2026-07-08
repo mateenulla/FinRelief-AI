@@ -1,0 +1,307 @@
+/* ===========================
+   Google Font
+=========================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+/* ===========================
+   Root Theme
+=========================== */
+
+:root{
+
+--bg:#0b1220;
+--surface:#111827;
+--surface-light:#1f2937;
+
+--primary:#3b82f6;
+--primary-hover:#2563eb;
+
+--secondary:#8b5cf6;
+
+--success:#10b981;
+--warning:#f59e0b;
+--danger:#ef4444;
+
+--text:#f8fafc;
+--text-light:#cbd5e1;
+--text-muted:#94a3b8;
+
+--border:#334155;
+
+--shadow:0 15px 35px rgba(0,0,0,.35);
+
+--radius:18px;
+
+}
+
+/* ===========================
+   Reset
+=========================== */
+
+*{
+
+margin:0;
+padding:0;
+box-sizing:border-box;
+
+}
+
+html{
+
+scroll-behavior:smooth;
+
+}
+
+body{
+
+font-family:"Inter",sans-serif;
+
+background:
+radial-gradient(circle at top right,#2563eb22,transparent 35%),
+radial-gradient(circle at bottom left,#8b5cf622,transparent 35%),
+var(--bg);
+
+color:var(--text);
+
+min-height:100vh;
+
+overflow-x:hidden;
+
+}
+
+/* ===========================
+   Scrollbar
+=========================== */
+
+::-webkit-scrollbar{
+
+width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+background:#0f172a;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#3b82f6;
+
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+background:#2563eb;
+
+}
+
+/* ===========================
+   Typography
+=========================== */
+
+h1{
+
+font-size:34px;
+
+font-weight:700;
+
+margin-bottom:12px;
+
+}
+
+h2{
+
+font-size:24px;
+
+font-weight:600;
+
+}
+
+h3{
+
+font-size:18px;
+
+font-weight:600;
+
+}
+
+p{
+
+color:var(--text-light);
+
+line-height:1.7;
+
+}
+
+/* ===========================
+   Links
+=========================== */
+
+a{
+
+text-decoration:none;
+
+color:inherit;
+
+}
+
+/* ===========================
+   Inputs
+=========================== */
+
+input,
+select,
+textarea{
+
+width:100%;
+
+padding:15px 18px;
+
+margin-top:15px;
+
+background:rgba(255,255,255,.05);
+
+border:1px solid var(--border);
+
+border-radius:14px;
+
+color:white;
+
+font-size:15px;
+
+outline:none;
+
+transition:.25s;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+border-color:var(--primary);
+
+box-shadow:0 0 0 4px rgba(59,130,246,.2);
+
+}
+
+/* ===========================
+   Buttons
+=========================== */
+
+button{
+
+border:none;
+
+cursor:pointer;
+
+font-size:15px;
+
+font-weight:600;
+
+transition:.25s;
+
+}
+
+.primary-btn,
+.add-loan-btn{
+
+padding:14px 28px;
+
+background:linear-gradient(135deg,#3b82f6,#8b5cf6);
+
+color:white;
+
+border-radius:14px;
+
+box-shadow:0 8px 25px rgba(59,130,246,.35);
+
+}
+
+.primary-btn:hover,
+.add-loan-btn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 15px 35px rgba(59,130,246,.45);
+
+}
+
+/* ===========================
+   Cards
+=========================== */
+
+.dashboard-card,
+.dashboard-panel{
+
+background:rgba(17,24,39,.82);
+
+backdrop-filter:blur(14px);
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:var(--radius);
+
+box-shadow:var(--shadow);
+
+transition:.25s;
+
+}
+
+.dashboard-card:hover,
+.dashboard-panel:hover{
+
+transform:translateY(-5px);
+
+}
+
+/* ===========================
+   Utilities
+=========================== */
+
+.text-success{
+
+color:var(--success);
+
+}
+
+.text-danger{
+
+color:var(--danger);
+
+}
+
+.text-warning{
+
+color:var(--warning);
+
+}
+
+.text-center{
+
+text-align:center;
+
+}
+
+.mt-20{
+
+margin-top:20px;
+
+}
+
+.mt-30{
+
+margin-top:30px;
+
+}
+
+.mt-40{
+
+margin-top:40px;
+
+}

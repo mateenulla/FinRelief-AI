@@ -6,9 +6,11 @@ import {
   ShieldCheck,
   History,
   LogOut,
+  Landmark,
 } from "lucide-react";
 
 import { NavLink, useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 export default function Sidebar() {
 
@@ -49,9 +51,9 @@ export default function Sidebar() {
     },
 
     {
-      name: "Know Your Rights",
-      path: "/rights",
-      icon: <ShieldCheck size={20} />,
+      name: "Loan Management",
+      path: "/loan",
+      icon: <Landmark size={20} />,
     },
 
     {
@@ -61,50 +63,104 @@ export default function Sidebar() {
     },
 
     {
-      name: "Loan Management",
-      path: "/loan",   // ✅ Fixed
-      icon: <Wallet size={20} />,
-    },
+      name: "Know Your Rights",
+      path: "/rights",
+      icon: <ShieldCheck size={20} />,
+    }
 
   ];
 
   return (
 
-    <div className="sidebar">
+    <motion.aside
 
-      <h2 className="logo">
-        💰 FinRelief AI
-      </h2>
+      className="sidebar"
 
-      <div className="menu">
+      initial={{ x: -80, opacity: 0 }}
 
-        {menu.map((item) => (
+      animate={{ x: 0, opacity: 1 }}
 
-          <NavLink
-            key={item.name}
-            to={item.path}
-            className="menu-item"
-          >
-            {item.icon}
-            <span>{item.name}</span>
-          </NavLink>
+      transition={{ duration: .5 }}
 
-        ))}
+    >
+
+      <div>
+
+        <div className="logo-area">
+
+          <div className="logo-icon">
+
+            💎
+
+          </div>
+
+          <div>
+
+            <h2>FinRelief AI</h2>
+
+            <small>Debt Recovery Platform</small>
+
+          </div>
+
+        </div>
+
+        <div className="menu">
+
+          {
+
+            menu.map((item)=>(
+
+              <NavLink
+
+                key={item.name}
+
+                to={item.path}
+
+                className={({isActive})=>
+
+                  isActive
+
+                  ?
+
+                  "menu-item active"
+
+                  :
+
+                  "menu-item"
+
+                }
+
+              >
+
+                {item.icon}
+
+                <span>{item.name}</span>
+
+              </NavLink>
+
+            ))
+
+          }
+
+        </div>
 
       </div>
 
       <button
+
         className="logout-btn"
+
         onClick={logout}
+
       >
 
-        <LogOut size={18} />
+        <LogOut size={18}/>
 
         Logout
 
       </button>
 
-    </div>
+    </motion.aside>
 
   );
 

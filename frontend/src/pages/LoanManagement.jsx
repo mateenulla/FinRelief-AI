@@ -1,12 +1,25 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
+import {
+    Building2,
+    CreditCard,
+    IndianRupee,
+    Percent,
+    Calendar,
+    Trash2,
+    PlusCircle
+} from "lucide-react";
+
 import DashboardLayout from "../layouts/DashboardLayout";
 import { getLoans, addLoan, deleteLoan } from "../api/loan";
+import toast from "react-hot-toast";
 
 export default function LoanManagement() {
 
     const [loans, setLoans] = useState([]);
 
     const [form, setForm] = useState({
+
         bank_name: "",
         loan_type: "",
         loan_amount: "",
@@ -15,10 +28,13 @@ export default function LoanManagement() {
         emi: "",
         overdue_months: "",
         due_date: ""
+
     });
 
     useEffect(() => {
+
         loadLoans();
+
     }, []);
 
     const loadLoans = async () => {
@@ -29,11 +45,11 @@ export default function LoanManagement() {
 
             setLoans(data);
 
-        } catch (error) {
+        }
 
-            console.log(error);
+        catch {
 
-            alert("Unable to load loans.");
+            toast.error("Unable to load loans.");
 
         }
 
@@ -53,159 +69,49 @@ export default function LoanManagement() {
 
     const saveLoan = async () => {
 
-        // Validation
-
-        if (!form.bank_name.trim()) {
-
-            alert("Bank Name is required.");
-
-            return;
-
-        }
-
-        if (!form.loan_type.trim()) {
-
-            alert("Loan Type is required.");
-
-            return;
-
-        }
-
-        if (Number(form.loan_amount) <= 0) {
-
-            alert("Enter a valid Loan Amount.");
-
-            return;
-
-        }
-
-        if (Number(form.outstanding_amount) <= 0) {
-
-            alert("Enter a valid Outstanding Amount.");
-
-            return;
-
-        }
-
-        if (Number(form.interest_rate) <= 0) {
-
-            alert("Enter a valid Interest Rate.");
-
-            return;
-
-        }
-
-        if (Number(form.emi) <= 0) {
-
-            alert("Enter a valid EMI.");
-
-            return;
-
-        }
-
-        if (Number(form.overdue_months) < 0) {
-
-            alert("Overdue Months cannot be negative.");
-
-            return;
-
-        }
-
-        if (!form.due_date) {
-
-            alert("Please select a Due Date.");
-
-            return;
-
-        }
-
         try {
 
             await addLoan({
 
                 ...form,
 
-                loan_amount: Number(form.loan_amount),
+                loan_amount:Number(form.loan_amount),
 
-                outstanding_amount: Number(form.outstanding_amount),
+                outstanding_amount:Number(form.outstanding_amount),
 
-                interest_rate: Number(form.interest_rate),
+                interest_rate:Number(form.interest_rate),
 
-                emi: Number(form.emi),
+                emi:Number(form.emi),
 
-                overdue_months: Number(form.overdue_months)
+                overdue_months:Number(form.overdue_months)
 
             });
 
-            alert("Loan Added Successfully");
+            toast.success("Loan Added");
 
             loadLoans();
 
-            setForm({
+        }
 
-                bank_name: "",
+        catch{
 
-                loan_type: "",
-
-                loan_amount: "",
-
-                outstanding_amount: "",
-
-                interest_rate: "",
-
-                emi: "",
-
-                overdue_months: "",
-
-                due_date: ""
-
-            });
-
-        } catch (error) {
-
-            console.log(error);
-
-            if (error.response) {
-
-                alert(error.response.data.detail);
-
-            } else {
-
-                alert("Unable to save loan.");
-
-            }
+            toast.error("Unable to save loan");
 
         }
 
     };
 
-    const removeLoan = async (id) => {
+    const removeLoan = async(id)=>{
 
-        if (!window.confirm("Are you sure you want to delete this loan?")) {
+        await deleteLoan(id);
 
-            return;
+        toast.success("Loan Deleted");
 
-        }
-
-        try {
-
-            await deleteLoan(id);
-
-            alert("Loan Deleted Successfully");
-
-            loadLoans();
-
-        } catch (error) {
-
-            console.log(error);
-
-            alert("Unable to delete loan.");
-
-        }
+        loadLoans();
 
     };
 
-    return (
+    return(
 
         <DashboardLayout>
 
@@ -213,139 +119,165 @@ export default function LoanManagement() {
 
             <div className="dashboard-panel">
 
-                <input
-                    name="bank_name"
-                    placeholder="Bank Name"
-                    value={form.bank_name}
-                    onChange={handleChange}
-                />
+                <div className="loan-form-grid">
 
-                <input
-                    name="loan_type"
-                    placeholder="Loan Type"
-                    value={form.loan_type}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <Building2 size={18}/>
+                        <input
+                            name="bank_name"
+                            placeholder="Bank Name"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="number"
-                    name="loan_amount"
-                    placeholder="Loan Amount"
-                    value={form.loan_amount}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <CreditCard size={18}/>
+                        <input
+                            name="loan_type"
+                            placeholder="Loan Type"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="number"
-                    name="outstanding_amount"
-                    placeholder="Outstanding Amount"
-                    value={form.outstanding_amount}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <IndianRupee size={18}/>
+                        <input
+                            name="loan_amount"
+                            placeholder="Loan Amount"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="number"
-                    name="interest_rate"
-                    placeholder="Interest Rate"
-                    value={form.interest_rate}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <IndianRupee size={18}/>
+                        <input
+                            name="outstanding_amount"
+                            placeholder="Outstanding Amount"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="number"
-                    name="emi"
-                    placeholder="Monthly EMI"
-                    value={form.emi}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <Percent size={18}/>
+                        <input
+                            name="interest_rate"
+                            placeholder="Interest %"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="number"
-                    name="overdue_months"
-                    placeholder="Overdue Months"
-                    value={form.overdue_months}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <IndianRupee size={18}/>
+                        <input
+                            name="emi"
+                            placeholder="Monthly EMI"
+                            onChange={handleChange}
+                        />
+                    </div>
 
-                <input
-                    type="date"
-                    name="due_date"
-                    value={form.due_date}
-                    onChange={handleChange}
-                />
+                    <div className="input-group">
+                        <CreditCard size={18}/>
+                        <input
+                            name="overdue_months"
+                            placeholder="Overdue Months"
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                    <div className="input-group">
+                        <Calendar size={18}/>
+                        <input
+                            type="date"
+                            name="due_date"
+                            onChange={handleChange}
+                        />
+                    </div>
+
+                </div>
 
                 <button
-                    className="add-loan-btn"
+                    className="primary-btn"
                     onClick={saveLoan}
                 >
+
+                    <PlusCircle size={18}/>
+
                     Add Loan
+
                 </button>
 
             </div>
 
-            <table className="loan-table">
+            <div className="loan-card-grid">
 
-                <thead>
+                {
 
-                    <tr>
+                    loans.map((loan)=>(
 
-                        <th>Bank</th>
-                        <th>Loan Type</th>
-                        <th>Outstanding</th>
-                        <th>EMI</th>
-                        <th>Action</th>
+                        <motion.div
 
-                    </tr>
+                            key={loan.id}
 
-                </thead>
+                            whileHover={{scale:1.03}}
 
-                <tbody>
+                            className="loan-card"
 
-                    {loans.length === 0 ? (
+                        >
 
-                        <tr>
+                            <h3>
 
-                            <td colSpan="5" style={{ textAlign: "center" }}>
+                                {loan.bank_name}
 
-                                No Loans Added
+                            </h3>
 
-                            </td>
+                            <p>
 
-                        </tr>
+                                {loan.loan_type}
 
-                    ) : (
+                            </p>
 
-                        loans.map((loan) => (
+                            <div className="loan-progress">
 
-                            <tr key={loan.id}>
+                                <div
+                                    className="loan-progress-fill"
+                                    style={{width:"70%"}}
+                                />
 
-                                <td>{loan.bank_name}</td>
+                            </div>
 
-                                <td>{loan.loan_type}</td>
+                            <h2>
 
-                                <td>₹{loan.outstanding_amount}</td>
+                                ₹{loan.outstanding_amount}
 
-                                <td>₹{loan.emi}</td>
+                            </h2>
 
-                                <td>
+                            <small>
 
-                                    <button
-                                        onClick={() => removeLoan(loan.id)}
-                                    >
-                                        Delete
-                                    </button>
+                                EMI ₹{loan.emi}
 
-                                </td>
+                            </small>
 
-                            </tr>
+                            <button
 
-                        ))
+                                className="delete-btn"
 
-                    )}
+                                onClick={()=>removeLoan(loan.id)}
 
-                </tbody>
+                            >
 
-            </table>
+                                <Trash2 size={16}/>
+
+                                Delete
+
+                            </button>
+
+                        </motion.div>
+
+                    ))
+
+                }
+
+            </div>
 
         </DashboardLayout>
 
